@@ -500,9 +500,17 @@ function resize() {
   root.setProperty('--buttons-b', `${btnB}px`);
   // The button column is bottom-anchored: eight rows plus the band offset can
   // exceed a short landscape screen and push the roll row off the top, so the
-  // column is scaled to whatever room is left above it.
-  const btns = document.querySelector('#touch .buttons');
-  if (btns) root.setProperty('--buttons-fit', String(fitScale(btns.offsetHeight, h - btnB - 8)));
+  // column is scaled to whatever room is left above it. #touch is display:none
+  // behind every menu, where the column has no height to measure — show it for
+  // the measurement only (no paint happens inside this task, so nothing flashes).
+  const touch = document.getElementById('touch');
+  const btns = touch && touch.querySelector('.buttons');
+  if (btns) {
+    const wasHidden = touch.classList.contains('hidden');
+    if (wasHidden) touch.classList.remove('hidden');
+    root.setProperty('--buttons-fit', String(fitScale(btns.offsetHeight, h - btnB - 8)));
+    if (wasHidden) touch.classList.add('hidden');
+  }
 }
 
 function frame(now) {
