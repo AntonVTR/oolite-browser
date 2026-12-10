@@ -168,8 +168,10 @@ button:disabled { opacity: 0.4; cursor: default; }
 }
 
 /* Short landscape (small phones): the button stack has to rise above the HUD
-   gauge band and would meet the slider — give the right column to the buttons. */
-@media (orientation: landscape) and (max-height: 430px) and (max-width: 760px) {
+   gauge band and would meet the slider — give the right column to the buttons.
+   Any short landscape screen, not just narrow ones: a 844×390 phone is wider
+   than 760 px and had the slider sitting on top of the button column. */
+@media (orientation: landscape) and (max-height: 430px) {
   .throttle { left: max(8px, env(safe-area-inset-left)); right: auto; }
 }
 
@@ -181,6 +183,10 @@ button:disabled { opacity: 0.4; cursor: default; }
   grid-template-columns: repeat(2, auto);
   gap: 7px;
   justify-items: center;
+  /* fit-to-screen scale published by main.js resize(): the column shrinks
+     instead of its top row (roll) growing off the top of a short screen */
+  transform: scale(var(--buttons-fit, 1));
+  transform-origin: bottom right;
 }
 .ctl {
   min-width: 58px; min-height: 42px;
@@ -255,4 +261,4 @@ button:disabled { opacity: 0.4; cursor: default; }
    other half too — touch.js setTouchHand keeps grab detection in step) */
 #touch.lefty .stick { left: auto; right: max(8px, env(safe-area-inset-right)); }
 #touch.lefty .throttle { right: auto; left: max(8px, env(safe-area-inset-left)); }
-#touch.lefty .buttons { right: auto; left: max(8px, env(safe-area-inset-left)); }
+#touch.lefty .buttons { right: auto; left: max(8px, env(safe-area-inset-left)); transform-origin: bottom left; }

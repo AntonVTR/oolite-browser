@@ -81,6 +81,14 @@ export function setTouchHand(side) {
   stickSide = side === 'left' ? 'left' : 'right';
 }
 
+// The button column is bottom-anchored, so on a short landscape screen its
+// top rows (roll first) grew off the top edge. Scale it to fit the space
+// above the HUD band; 1 when there is room, never > 1. Exported for tests.
+export function fitScale(need, avail) {
+  if (!(need > 0) || !(avail > 0)) return 1;
+  return Math.min(1, avail / need);
+}
+
 // A touch may grab the floating stick: its half of the screen, not on a
 // control, not on the radar (tapping that zooms). Exported for tests.
 export function grabsStick(e, w, overRadar, side = stickSide) {

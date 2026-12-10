@@ -1,10 +1,11 @@
-// Double-tap zoom guard. Run: node tests/test-touch.mjs
+// Double-tap zoom guard, floating stick, debounce, button-column fit scale.
+// Run: node tests/test-touch.mjs
 import assert from 'node:assert';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const { blocksDoubleTap, grabsStick, debounce } = await import(join(root, 'web/src/touch.js'));
+const { blocksDoubleTap, grabsStick, debounce, fitScale } = await import(join(root, 'web/src/touch.js'));
 
 const control = { closest: () => ({}) };   // stands in for <button>/<a>/<input>
 const surface = { closest: () => null };   // canvas, market background
@@ -37,5 +38,14 @@ assert.equal(presses, 1, 'a ghost double-tap inside the window is swallowed');
 await new Promise((r) => setTimeout(r, 60));
 press();
 assert.equal(presses, 2, 'a press after the window goes through');
+
+// Fit-to-screen scale for the button column: shrink only when the stack is
+// taller than the room above the HUD band, never grow.
+assert.equal(fitScale(399, 500), 1, 'room to spare: full size');
+assert.equal(fitScale(399, 0), 1, 'no measurement: full size, never NaN');
+assert.equal(fitScale(0, 300), 1, 'no stack: full size');
+const tight = fitScale(399, 280); // 667×375 landscape: 87 px band + 8 headroom
+assert.ok(tight > 0.69 && tight < 0.71, `short screen scales down, got ${tight}`);
+assert.equal(fitScale(399, 280), tight, 'pure: same inputs, same scale');
 
 console.log('test-touch: ok');

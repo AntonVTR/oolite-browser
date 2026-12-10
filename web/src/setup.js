@@ -36,6 +36,8 @@ export function applySettings(s) {
   setTouchHand(s.hand);
   document.documentElement.style.setProperty(
     '--touch-scale', s.size === 's' ? '0.85' : s.size === 'l' ? '1.25' : '1');
+  // the button column's height changed, so main.js resize() must re-fit it
+  window.dispatchEvent(new Event('resize'));
   ctrl.padMap = { ...DEFAULT_PAD, ...s.pad };
 }
 

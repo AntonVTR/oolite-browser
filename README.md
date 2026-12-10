@@ -240,7 +240,7 @@ node tests/test-parsers.mjs   # plist + .dat mesh parsers
 node tests/test-game.mjs      # headless gameplay: launch, combat, market, shipyard, jump, death
 node tests/test-status.mjs    # status screen rows: system, fuel, cash, legal status, rating
 node tests/test-view.mjs      # camera / coordinate-frame convention
-node tests/test-touch.mjs     # double-tap zoom guard
+node tests/test-touch.mjs     # double-tap zoom guard, stick grab, button-column fit scale
 node tests/test-save.mjs      # auto-save round trip, bad saves rejected, manual slots
 node tests/test-missions.mjs  # Navy missions: offer order, accept, jump progress, reward, save
 node tests/test-chart.mjs     # short/long chart views, system data screen, fuel ring, jump range
